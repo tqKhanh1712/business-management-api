@@ -1,0 +1,146 @@
+# TÀI LIỆU API & ĐỐI CHIẾU NGHIỆP VỤ — TUẦN 06 (US03 & CTR-01..03)
+
+## 1. Phân tích US03 — Gửi hợp đồng trình duyệt (Từ Phase 1)
+
+### 1.1. Điều kiện gửi hợp đồng (Preconditions & CTR-02)
+- **Trạng thái hợp lệ trước khi gửi:** `Draft` hoặc `RevisionRequested` (theo AC02 & State Machine Diagram Phase 1).
+- **Khách hàng hợp lệ:** `Customer` được tham chiếu phải tồn tại và có trạng thái `Active`.
+- **Ngày hiệu lực hợp lệ:** `StartDate` và `EndDate` không được null, và `StartDate <= EndDate`.
+- **Nội dung và tài liệu bắt buộc (Giả định demo):**
+  - `ContentSummary` không được trống (đại diện cho nội dung bắt buộc của hợp đồng).
+  - `RequiredDocumentRef` không được trống (đại diện cho tệp/tài liệu đính kèm bắt buộc).
+  > ⚠️ **Lưu ý giả định cần xác nhận (theo Slide 16 Phase 1):** Tài liệu Phase 1 ghi nhận *"Exact required files/content for each contract type — Needs Confirmation"*. Do đó, hai trường `ContentSummary` và `RequiredDocumentRef` là **giả định dùng trong bản demo Tuần 06**, không tự xem là đặc tả chính thức cố định cho mọi loại hợp đồng.
+
+### 1.2. Trạng thái trước / sau và các trường hợp từ chối
+- **Thành công (`200 OK`):** Chuyển trạng thái từ `Draft` (hoặc `RevisionRequested`) ➔ `PendingApproval`, sinh mã hồ sơ trình duyệt mô phỏng `ApprovalReferenceId` (`APR-yyyyMMdd-xxxx`) và ghi `SubmittedAt`.
+- **Từ chối do không đạt CTR-02 (`400 Bad Request`):** Thiếu khách hàng Active, thiếu ngày hiệu lực, `StartDate > EndDate`, thiếu `ContentSummary` hoặc thiếu `RequiredDocumentRef`. Dữ liệu hợp đồng giữ nguyên, không đổi trạng thái.
+- **Từ chối do sai trạng thái / gửi lặp (`409 Conflict`):** Hợp đồng đã ở `PendingApproval`, `Approved`, `Rejected` hoặc `Active`. Lần gửi thứ 2 không tạo thêm hồ sơ trình duyệt trùng lặp.
+- **Từ chối do không tìm thấy (`404 Not Found`):** `Contract` không tồn tại.
+
+### 1.3. Cách mô phỏng việc gửi duyệt & Giới hạn phiên bản hiện tại
+- **Cách mô phỏng:** Vì phạm vi Phase 2 chưa yêu cầu xây dựng đầy đủ module Approval/Workflow Engine, khi `POST /api/contracts/{id}/submit` thành công, hệ thống gán `Status = PendingApproval`, lưu `SubmittedAt` (UTC) và sinh mã tham chiếu `ApprovalReferenceId` để mô phỏng việc tạo Approval Instance.
+- **Giới hạn hiện tại:** Chưa có luồng duyệt thực tế (`Approve` / `Reject` / `RequestRevision`), chưa phân quyền người dùng (`403 Unauthorized` trong AC01), và chưa lưu file vật lý thực tế (chỉ lưu mã/tên tham chiếu `RequiredDocumentRef`).
+
+---
+
+## 2. Bảng đối chiếu US03 & CTR-01..03 với Mã nguồn
+
+| Mã quy tắc / Tiêu chí | Ý nghĩa | Vị trí xử lý trong mã nguồn | Hành vi kiểm tra & HTTP Status |
+|---|---|---|---|
+| **CTR-01** | Chỉ cho sửa hợp đồng ở `Draft` hoặc `RevisionRequested` | [`ContractBusinessRules.CanEdit`](file:///d:/nam4_ki1/23127389/source/src/QTKD.Api/Services/ContractBusinessRules.cs) & [`ContractService.UpdateContractAsync`](file:///d:/nam4_ki1/23127389/source/src/QTKD.Api/Services/ContractService.cs) | Sửa khi đang `PendingApproval` / `Approved` ➔ Trả `409 Conflict` (`errorCode: "CTR-01"`), dữ liệu không đổi. |
+| **CTR-02** | Chỉ gửi khi Customer Active, ngày hiệu lực, nội dung & tài liệu bắt buộc hợp lệ | [`ContractBusinessRules.ValidateForSubmission`](file:///d:/nam4_ki1/23127389/source/src/QTKD.Api/Services/ContractBusinessRules.cs) & [`ContractService.SubmitContractAsync`](file:///d:/nam4_ki1/23127389/source/src/QTKD.Api/Services/ContractService.cs) | Thiếu bất kỳ điều kiện nào ➔ Trả `400 Bad Request` (`errorCode: "CTR-02"` + danh sách lỗi `details`), trạng thái giữ nguyên `Draft`. |
+| **CTR-03** | Không được chuyển thẳng `Draft` sang `Approved` (hoặc `Active`) | [`ContractBusinessRules.IsAllowedUpdateTransition`](file:///d:/nam4_ki1/23127389/source/src/QTKD.Api/Services/ContractBusinessRules.cs) & [`ContractService.UpdateContractAsync`](file:///d:/nam4_ki1/23127389/source/src/QTKD.Api/Services/ContractService.cs) | Gửi `status: "Approved"` khi cập nhật hợp đồng `Draft` ➔ Trả `400 Bad Request` (`errorCode: "CTR-03"`). `Submit` chỉ chuyển sang `PendingApproval`. |
+| **US03 — Chống gửi lặp (AC05)** | Gửi cùng một hợp đồng 2 lần không tạo thêm lần xử lý tương đương | [`ContractBusinessRules.CanSubmitFromStatus`](file:///d:/nam4_ki1/23127389/source/src/QTKD.Api/Services/ContractBusinessRules.cs) & [`ContractService.SubmitContractAsync`](file:///d:/nam4_ki1/23127389/source/src/QTKD.Api/Services/ContractService.cs) | Gửi lần 2 khi đã ở `PendingApproval` ➔ Trả `409 Conflict` (`errorCode: "INVALID_STATE"`), giữ nguyên `ApprovalReferenceId` cũ. |
+
+---
+
+## 3. Danh sách API & Request / Response mẫu
+
+### 3.1. Customer APIs (`/api/customers`)
+- `GET /api/customers` — Lấy danh sách khách hàng
+- `GET /api/customers/{id}` — Lấy chi tiết khách hàng
+- `POST /api/customers` — Tạo mới khách hàng
+  - **Request:**
+    ```json
+    {
+      "name": "Công ty Thành Công",
+      "status": "Active"
+    }
+    ```
+  - **Response (`201 Created`):**
+    ```json
+    {
+      "id": 3,
+      "name": "Công ty Thành Công",
+      "status": "Active"
+    }
+    ```
+- `PUT /api/customers/{id}` — Cập nhật khách hàng
+
+### 3.2. Contract APIs (`/api/contracts`)
+- `GET /api/contracts` — Lấy danh sách hợp đồng
+- `GET /api/contracts/{id}` — Lấy chi tiết hợp đồng
+- `POST /api/contracts` — Tạo mới hợp đồng (mặc định `Draft`)
+  - **Request (tạo Draft thiếu thông tin để demo CTR-02):**
+    ```json
+    {
+      "contractNo": "HD-2026-019",
+      "customerId": 1
+    }
+    ```
+  - **Response (`201 Created`):**
+    ```json
+    {
+      "id": 2,
+      "contractNo": "HD-2026-019",
+      "customerId": 1,
+      "customerName": "Công ty Minh Phát",
+      "startDate": null,
+      "endDate": null,
+      "status": "Draft",
+      "contentSummary": null,
+      "requiredDocumentRef": null,
+      "approvalReferenceId": null,
+      "submissionComment": null,
+      "submittedAt": null
+    }
+    ```
+- `PUT /api/contracts/{id}` — Bổ sung/cập nhật hợp đồng (kiểm tra CTR-01, CTR-03)
+  - **Request (bổ sung đầy đủ thông tin):**
+    ```json
+    {
+      "contractNo": "HD-2026-019",
+      "customerId": 1,
+      "startDate": "2026-10-01",
+      "endDate": "2027-09-30",
+      "contentSummary": "Hợp đồng dịch vụ cảng biển năm 2026-2027",
+      "requiredDocumentRef": "HD-2026-019-signed-draft.pdf"
+    }
+    ```
+- `POST /api/contracts/{id}/submit` — **US03: Gửi hợp đồng trình duyệt**
+  - **Request:**
+    ```json
+    {
+      "comment": "Kính trình duyệt hợp đồng HD-2026-019"
+    }
+    ```
+  - **Response Thành công (`200 OK`):**
+    ```json
+    {
+      "contractId": 2,
+      "contractNo": "HD-2026-019",
+      "status": "PendingApproval",
+      "approvalReferenceId": "APR-20261202-0002",
+      "submittedAt": "2026-12-02T19:24:59.2483481Z",
+      "message": "Contract submitted for approval successfully (simulated approval workflow)."
+    }
+    ```
+  - **Response Lỗi thiếu điều kiện CTR-02 (`400 Bad Request`):**
+    ```json
+    {
+      "errorCode": "CTR-02",
+      "message": "Contract does not meet submission requirements (CTR-02). Status remains unchanged.",
+      "details": [
+        "StartDate and EndDate are required before submission.",
+        "ContentSummary (required contract content) is missing.",
+        "RequiredDocumentRef (required attachment reference) is missing."
+      ]
+    }
+    ```
+  - **Response Lỗi gửi lặp (`409 Conflict`):**
+    ```json
+    {
+      "errorCode": "INVALID_STATE",
+      "message": "Contract 'HD-2026-019' has already been submitted (ApprovalReferenceId: APR-20261202-0002). Duplicate submission is not allowed.",
+      "details": null
+    }
+    ```
+
+### 3.3. Pricing APIs (`/api/pricelists`)
+- `GET /api/pricelists` — Xem danh sách bảng giá kèm các `PriceItem`
+- `GET /api/pricelists/{id}` — Xem chi tiết bảng giá
+- `POST /api/pricelists` — Tạo mới bảng giá
+  - **Request:** `{ "name": "Bảng giá Q4 2026", "effectiveDate": "2026-10-01" }`
+- `GET /api/pricelists/{id}/items` — Xem danh sách đơn giá thuộc bảng giá
+- `POST /api/pricelists/{id}/items` — Thêm đơn giá vào bảng giá (kiểm tra `UnitPrice > 0`, không trùng `ServiceCode`)
+  - **Request:** `{ "serviceCode": "SV-003", "unitPrice": 3500000 }`

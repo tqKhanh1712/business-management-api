@@ -12,5 +12,6 @@ public enum ContractStatus
     PendingApproval,
     RevisionRequested,
     Approved,
-    Rejected
+    Rejected,
+    Active
 }

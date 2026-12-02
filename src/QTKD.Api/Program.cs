@@ -12,6 +12,7 @@ builder.Services.AddDbContext<QtkdDbContext>(options =>
 // Đăng ký Business Services (Phân tầng rõ ràng)
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IContractService, ContractService>();
+builder.Services.AddScoped<IPriceListService, PriceListService>();
 
 // Cấu hình Controllers và chuyển đổi Enum sang String trong JSON
 builder.Services.AddControllers()

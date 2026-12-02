@@ -3,7 +3,7 @@
 Dự án thực hành môn **Phát triển Ứng dụng Hệ thống Thông tin Hiện đại**.
 * **Công nghệ:** C# · ASP.NET Core Web API (.NET 10) · Entity Framework Core 10 · PostgreSQL · Swashbuckle (Swagger UI) · xUnit (Tuần 07).
 * **MSSV:** 23127389
-* **Giai đoạn hiện tại:** **Tuần 05 — Tạo nền tảng cho QTKD**
+* **Giai đoạn hiện tại:** **Tuần 06 — Lập trình chức năng & Quy tắc nghiệp vụ (CTR-01, CTR-02, CTR-03, US03)**
 
 ---
 
@@ -15,12 +15,12 @@ Repository được bố trí theo tiêu chuẩn xuyên suốt cả 3 tuần (Tu
 23127389/
 ├── src/
 │   └── QTKD.Api/
-│       ├── Controllers/          # Tầng API: CustomersController, ContractsController
-│       ├── Services/             # Tầng Nghiệp vụ: ICustomerService, IContractService
+│       ├── Controllers/          # Tầng API: CustomersController, ContractsController, PriceListsController
+│       ├── Services/             # Tầng Nghiệp vụ: CustomerService, ContractService, PriceListService, ContractBusinessRules
 │       ├── Entities/             # Thực thể: Customer, Contract, PriceList, PriceItem, Enums
-│       ├── Dtos/                 # Data Transfer Objects: CustomerDto, ContractDto
+│       ├── Dtos/                 # Data Transfer Objects & Request/Response Models
 │       ├── Data/                 # Truy cập CSDL: QtkdDbContext, QtkdDbContextFactory
-│       ├── Migrations/           # EF Core Migrations (InitialCreate có SeedData)
+│       ├── Migrations/           # EF Core Migrations (InitialCreate, Week06ContractSubmissionFields)
 │       ├── Program.cs            # Cấu hình DI, Swagger UI, JSON Serializer
 │       └── appsettings.json      # File cấu hình chuỗi kết nối mẫu (không lộ mật khẩu)
 ├── tests/                        # Kiểm thử tự động xUnit (dành cho Tuần 07)
@@ -171,10 +171,13 @@ JOIN "PriceItems" pi ON pl."Id" = pi."PriceListId";
 
 ---
 
-## 6. Minh chứng chuẩn bị nộp bài Tuần 05
-1. **Mã nguồn:** Đã tổ chức đầy đủ các tầng (`Controllers`, `Services`, `Entities`, `Dtos`, `Data`, `Migrations`).
-2. **Sơ đồ kiến trúc:** Xem tại [`docs/architecture.md`](file:///D:/nam4_ki1/23127389/docs/architecture.md) hoặc [`docs/architecture.svg`](file:///D:/nam4_ki1/23127389/docs/architecture.svg).
-3. **Ảnh/Video quay màn hình minh chứng:**
-   * Terminal khởi động API và thực hiện migrations.
-   * Giao diện Swagger UI thực hiện 2 endpoint (`GET /api/customers`, `GET /api/contracts/1`).
-   * Cửa sổ pgAdmin/psql hiển thị kết quả truy vấn trong database `qtkd_dev`.
+## 6. Tài liệu & Minh chứng
+1. **Tài liệu API Tuần 06 & Bảng đối chiếu US03 / CTR-01..03:** Xem tại [`docs/api-week06.md`](file:///D:/nam4_ki1/23127389/source/docs/api-week06.md).
+2. **Sơ đồ kiến trúc (Tuần 05):** Xem tại [`docs/architecture.md`](file:///D:/nam4_ki1/23127389/source/docs/architecture.md) hoặc [`docs/architecture.svg`](file:///D:/nam4_ki1/23127389/source/docs/architecture.svg).
+3. **Luồng Demo Tuần 06 (Customer ➔ Contract Draft ➔ Submit lỗi CTR-02 ➔ Bổ sung ➔ Submit thành công):**
+   - `POST /api/customers` ➔ Tạo khách hàng Active
+   - `POST /api/contracts` ➔ Tạo hợp đồng `Draft` (thiếu ngày/nội dung)
+   - `POST /api/contracts/{id}/submit` ➔ Lỗi `400 Bad Request` (`CTR-02`), trạng thái giữ nguyên `Draft`
+   - `PUT /api/contracts/{id}` ➔ Bổ sung `StartDate`, `EndDate`, `ContentSummary`, `RequiredDocumentRef`
+   - `POST /api/contracts/{id}/submit` ➔ Thành công `200 OK`, chuyển sang `PendingApproval`
+   - `POST /api/contracts/{id}/submit` (lần 2) ➔ Lỗi `409 Conflict` (chặn gửi lặp)

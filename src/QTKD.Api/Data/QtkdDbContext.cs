@@ -33,6 +33,10 @@ public class QtkdDbContext : DbContext
             e.Property(x => x.ContractNo).IsRequired().HasMaxLength(50);
             e.HasIndex(x => x.ContractNo).IsUnique();
             e.Property(x => x.Status).HasConversion<string>().HasMaxLength(30);
+            e.Property(x => x.ContentSummary).HasMaxLength(1000);
+            e.Property(x => x.RequiredDocumentRef).HasMaxLength(300);
+            e.Property(x => x.ApprovalReferenceId).HasMaxLength(50);
+            e.Property(x => x.SubmissionComment).HasMaxLength(500);
             e.HasOne(x => x.Customer)
              .WithMany(c => c.Contracts)
              .HasForeignKey(x => x.CustomerId)
