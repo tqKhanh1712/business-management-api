@@ -104,7 +104,7 @@ public class PriceListService : IPriceListService
             return ServiceResult<PriceItemDto>.Fail(400, "VALIDATION_ERROR", "Invalid price item data.", errors);
         }
 
-        var normalizedCode = request.ServiceCode.Trim();
+        var normalizedCode = request.ServiceCode.Trim().ToUpperInvariant();
         var duplicate = await _db.PriceItems.AnyAsync(i => i.PriceListId == priceListId && i.ServiceCode == normalizedCode);
         if (duplicate)
         {

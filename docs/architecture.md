@@ -42,7 +42,7 @@ graph TD
    * Các thực thể: `Customer`, `Contract`, `PriceList`, `PriceItem`.
    * Các Enum: 
      * `CustomerStatus`: `Active`, `Inactive`.
-     * `ContractStatus`: `Draft`, `PendingApproval`, `RevisionRequested`, `Approved`, `Rejected` (đầy đủ theo sơ đồ trạng thái Phase 1).
+     * `ContractStatus`: `Draft`, `PendingApproval`, `RevisionRequested`, `Approved`, `Rejected`, `Active` (đầy đủ theo sơ đồ trạng thái Phase 1).
 6. **PostgreSQL Database**:
    * Database: `qtkd_dev` (Port: 5432).
    * 4 Bảng vật lý:

@@ -172,8 +172,9 @@ JOIN "PriceItems" pi ON pl."Id" = pi."PriceListId";
 ---
 
 ## 6. Tài liệu & Minh chứng
-1. **Tài liệu API Tuần 06 & Bảng đối chiếu US03 / CTR-01..03:** Xem tại [`docs/api-week06.md`](file:///D:/nam4_ki1/23127389/source/docs/api-week06.md).
-2. **Sơ đồ kiến trúc (Tuần 05):** Xem tại [`docs/architecture.md`](file:///D:/nam4_ki1/23127389/source/docs/architecture.md) hoặc [`docs/architecture.svg`](file:///D:/nam4_ki1/23127389/source/docs/architecture.svg).
+1. **Tài liệu API Tuần 06 & Bảng đối chiếu US03 / CTR-01..03:** Xem tại [`docs/api-week06.md`](docs/api-week06.md).
+2. **Đối chiếu thiết kế Phase 1:** Xem tại [`docs/phase1-mapping.md`](docs/phase1-mapping.md).
+3. **Sơ đồ kiến trúc:** Xem tại [`docs/architecture.md`](docs/architecture.md) hoặc [`docs/architecture.svg`](docs/architecture.svg).
 3. **Luồng Demo Tuần 06 (Customer ➔ Contract Draft ➔ Submit lỗi CTR-02 ➔ Bổ sung ➔ Submit thành công):**
    - `POST /api/customers` ➔ Tạo khách hàng Active
    - `POST /api/contracts` ➔ Tạo hợp đồng `Draft` (thiếu ngày/nội dung)

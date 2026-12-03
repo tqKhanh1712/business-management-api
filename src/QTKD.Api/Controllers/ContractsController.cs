@@ -1,6 +1,7 @@
 namespace QTKD.Api.Controllers;
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using QTKD.Api.Dtos;
 using QTKD.Api.Services;
 
@@ -78,7 +79,9 @@ public class ContractsController : QtkdControllerBase
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ApiErrorResponse), StatusCodes.Status409Conflict)]
-    public async Task<ActionResult<SubmitContractResponse>> Submit(int id, [FromBody] SubmitContractRequest? request = null)
+    public async Task<ActionResult<SubmitContractResponse>> Submit(
+        int id,
+        [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] SubmitContractRequest? request = null)
     {
         var result = await _contractService.SubmitContractAsync(id, request);
         return FromServiceResult(result);

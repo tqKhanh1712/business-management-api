@@ -20,22 +20,12 @@ public static class ContractBusinessRules
         => status is ContractStatus.Draft or ContractStatus.RevisionRequested;
 
     /// <summary>
-    /// CTR-03: Không cho phép chuyển thẳng từ Draft (hoặc RevisionRequested) sang Approved/Active.
-    /// Khi cập nhật thông tin hợp đồng, chỉ giữ ở trạng thái chỉnh sửa hợp lệ.
+    /// CTR-03: Không cho phép đổi trạng thái trực tiếp qua API cập nhật (PUT),
+    /// đặc biệt chặn chuyển thẳng Draft/RevisionRequested sang Approved hoặc Active.
+    /// Việc chuyển trạng thái sang PendingApproval chỉ thực hiện qua endpoint submit.
     /// </summary>
     public static bool IsAllowedUpdateTransition(ContractStatus currentStatus, ContractStatus requestedStatus)
-    {
-        if (currentStatus == ContractStatus.Draft && requestedStatus == ContractStatus.Approved)
-            return false;
-
-        if (currentStatus == ContractStatus.Draft && requestedStatus == ContractStatus.Active)
-            return false;
-
-        if (currentStatus == ContractStatus.RevisionRequested && requestedStatus is ContractStatus.Approved or ContractStatus.Active)
-            return false;
-
-        return requestedStatus is ContractStatus.Draft or ContractStatus.RevisionRequested;
-    }
+        => requestedStatus == currentStatus;
 
     /// <summary>
     /// CTR-02: Kiểm tra đầy đủ điều kiện gửi hợp đồng trình duyệt:

@@ -163,7 +163,7 @@
     <rect x="340" y="266" width="395" height="74" rx="4" fill="#fef9c3" stroke="#facc15" stroke-width="1"/>
     <text x="537" y="284" text-anchor="middle" fill="#854d0e" font-size="11" font-weight="700">Enums (Lưu dạng chuỗi - HasConversion):</text>
     <text x="537" y="303" text-anchor="middle" fill="#713f12" font-size="10.5">• CustomerStatus: Active, Inactive</text>
-    <text x="537" y="323" text-anchor="middle" fill="#713f12" font-size="10.5">• ContractStatus: Draft, PendingApproval, RevisionRequested, Approved, Rejected</text>
+    <text x="537" y="323" text-anchor="middle" fill="#713f12" font-size="10">• ContractStatus: Draft, PendingApproval, RevisionRequested, Approved, Rejected, Active</text>
 
     <!-- Box 3: PostgreSQL Database (ĐÃ SỬA: Tách bạch rõ 4 bảng) -->
     <rect x="765" y="50" width="270" height="305" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
