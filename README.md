@@ -193,8 +193,9 @@ Bộ test sử dụng database kiểm thử PostgreSQL riêng (`qtkd_test`, tự
 4. `dotnet run --project src/QTKD.Api`
 5. `dotnet test` (38/38 tests Pass)
 
-> **Ghi chú về Git Tags:** `week05` (`b433843`), `week06` (`75b3ab5` — bản hoàn thiện cuối Tuần 06 sau rà soát), `week07` (bản hoàn thiện kiểm thử tự động).
-> **Xác nhận chạy sạch:** Đã kiểm chứng clone mới trên môi trường sạch (chưa cấu hình User Secrets) chạy `dotnet test` đạt 38/38 Pass (ngày 08/12/2026).
+> **Minh chứng kiểm thử:** Kết quả **38/38 Passed** được chạy trực tiếp trên **PostgreSQL `qtkd_test`** (log `[QTKD.IntegrationTests] Using PostgreSQL database: qtkd_test`); chế độ `InMemoryDatabase` chỉ là phương án dự phòng khi môi trường chưa cấu hình PostgreSQL.
+> **Ghi chú về Git Tags:** `week05` (`b433843`), `week06` (`75b3ab5` — bản hoàn thiện cuối Tuần 06 sau rà soát), `week07` (bản hoàn thiện cuối kiểm thử tự động).
+> **Xác nhận chạy sạch:** Đã kiểm chứng môi trường chưa cấu hình User Secrets chạy `dotnet test` qua `InMemoryDatabase` dự phòng đạt 38/38 Pass (ngày 08/12/2026).
 3. **Luồng Demo Tuần 06 (Customer ➔ Contract Draft ➔ Submit lỗi CTR-02 ➔ Bổ sung ➔ Submit thành công):**
    - `POST /api/customers` ➔ Tạo khách hàng Active
    - `POST /api/contracts` ➔ Tạo hợp đồng `Draft` (thiếu ngày/nội dung)

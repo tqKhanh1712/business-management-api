@@ -63,7 +63,7 @@ Tất cả 8 test case yêu cầu đều đã được **tự động hóa 100%*
 ## 4. Minh chứng chạy `dotnet test`
 
 - **Lệnh thực thi:** `dotnet test`
-- **Kết quả:**
+- **Kết quả minh chứng (`38/38 Passed`):** Được chạy trực tiếp trên **PostgreSQL `qtkd_test`** (kèm dòng log `[QTKD.IntegrationTests] Using PostgreSQL database: qtkd_test`); `InMemoryDatabase` chỉ là phương án dự phòng khi máy chấm chưa cấu hình PostgreSQL.
   - `QTKD.UnitTests`: **28 Passed, 0 Failed**
   - `QTKD.IntegrationTests`: **10 Passed, 0 Failed**
   - **Tổng cộng: 38/38 Passed**
