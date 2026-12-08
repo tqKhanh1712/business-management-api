@@ -1,6 +1,17 @@
 # ĐỐI CHIẾU THIẾT KẾ PHASE 1 VỚI MÃ NGUỒN PHASE 2
 
-Tài liệu đối chiếu giữa đặc tả Phase 1 (`Week_02_Requirements_Analysis_QTKD.pdf`) và mã nguồn thực thi ở Phase 2 (Tuần 05–06).
+Tài liệu đối chiếu giữa đặc tả Phase 1 (`Week_02_Requirements_Analysis_QTKD.pdf`) và mã nguồn thực thi ở Phase 2 (Tuần 05–07).
+
+---
+
+## 0. User Story US03 & Quy tắc nghiệp vụ gốc (Nguyên văn từ Phase 1)
+
+* **US03 — User Story (Slide 6 & 16):**
+  > *"As a Sales Staff member, I want to submit a completed contract for approval, so it can be reviewed and approved through the defined process."*
+* **Source Rules (Slide 5):**
+  * **CTR-01:** *"Editing is allowed only in Draft or Revision Requested."*
+  * **CTR-02:** *"Submission requires a valid customer, valid effective dates, and all mandatory information."*
+  * **CTR-03:** *"No direct transition from Draft to Approved."*
 
 ---
 
