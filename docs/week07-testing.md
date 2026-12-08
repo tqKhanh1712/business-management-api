@@ -32,9 +32,10 @@ Tất cả 8 test case yêu cầu đều đã được **tự động hóa 100%*
 | **TC07** | Thử chuyển `Draft` thẳng `Approved` (`CTR-03`) | Bị từ chối (`400 Bad Request`, `CTR-03`), DB vẫn `Draft` | **Pass** | Tự động (xUnit) | `TC07_UpdateContract_DirectDraftToApproved_Returns400AndStaysDraft` |
 | **TC08** | Submit lặp một Contract đã `PendingApproval` | Bị từ chối (`409 Conflict`, `INVALID_STATE`), không tạo xử lý trùng | **Pass** | Tự động (xUnit) | `TC08_SubmitContract_RepeatedSubmission_Returns409AndDoesNotDuplicate` |
 
-> Ngoài 8 test case trên, bộ test còn bổ sung thêm:
-> - **28 Unit Tests** kiểm tra toàn diện các nhánh đúng/sai của `CTR-01`, `CTR-02`, `CTR-03`, `US03` trong `QTKD.UnitTests`.
-> - **2 Integration Tests** cho nghiệp vụ bảng giá (`Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate`) và kiểm tra trùng `ContractNo` trên dữ liệu SeedData (`CreateContract_DuplicateContractNo_Returns409AndPreservesOriginal`).
+> **Phân bổ tổng số 38 tests (`28` Unit Tests + `10` Integration Tests):**
+> - **8 Integration Tests bắt buộc (`TC01–TC08`):** Tương ứng 1-1 với bảng yêu cầu mục 5.3.
+> - **2 Integration Tests bổ sung:** `Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate` (kiểm thử bảng giá) và `CreateContract_DuplicateContractNo_Returns409AndPreservesOriginal` (kiểm tra trùng `ContractNo` trên dữ liệu SeedData — được kiểm tra cả ở tầng Service bằng `AnyAsync` lẫn Unique Index DB nên chạy đúng trên cả PostgreSQL và InMemory).
+> - **28 Unit Tests:** Kiểm tra toàn diện các nhánh đúng/sai của `CTR-01`, `CTR-02`, `CTR-03`, `US03` trong `QTKD.UnitTests`.
 
 ---
 

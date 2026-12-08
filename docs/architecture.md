@@ -1,5 +1,7 @@
 # KIẾN TRÚC HỆ THỐNG QTKD (PHASE 2 - TUẦN 05)
 
+> **Ghi chú phiên bản:** Đây là sơ đồ thành phần nền tảng từ Tuần 05 (đã bổ sung trạng thái `Active` vào enum `ContractStatus` cho khớp Slide 10 Phase 1). Từ Tuần 06–07, hệ thống mở rộng thêm `PriceListService`, `PriceListsController`, `QtkdControllerBase`, `ServiceResult<T>`, `ContractBusinessRules` và bộ kiểm thử `tests/`.
+
 ## 1. Sơ đồ các tầng kiến trúc (Solution Architecture)
 
 ```mermaid

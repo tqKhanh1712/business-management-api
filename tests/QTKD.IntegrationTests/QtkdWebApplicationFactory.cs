@@ -62,12 +62,22 @@ public class QtkdWebApplicationFactory : WebApplicationFactory<Program>
 
         if (UsingPostgreSql)
         {
+            var targetDb = db.Database.GetDbConnection().Database;
+            if (!string.Equals(targetDb, "qtkd_test", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException(
+                    $"Safety guard: Integration tests refuse to drop database '{targetDb}'. Only 'qtkd_test' is allowed.");
+            }
+
+            Console.WriteLine($"[QTKD.IntegrationTests] Using PostgreSQL database: {targetDb}");
+
             // Tạo lại database kiểm thử riêng qtkd_test sạch sẽ và chạy toàn bộ EF Core Migrations
             db.Database.EnsureDeleted();
             db.Database.Migrate();
         }
         else
         {
+            Console.WriteLine($"[QTKD.IntegrationTests] Using InMemory database: {_inMemoryDbName}");
             db.Database.EnsureCreated();
         }
 
