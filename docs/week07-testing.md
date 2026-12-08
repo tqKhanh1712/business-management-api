@@ -7,13 +7,13 @@ Bộ kiểm thử được tách làm 2 project độc lập theo đúng yêu c�
 | Project | Loại kiểm thử | Phạm vi | CSDL sử dụng |
 |---|---|---|---|
 | `tests/QTKD.UnitTests` | Unit Test | Logic nghiệp vụ thuần túy trong `ContractBusinessRules` (`CTR-01`, `CTR-02`, `CTR-03`, `US03`) | Không dùng DB (pure unit test) |
-| `tests/QTKD.IntegrationTests` | Integration Test | Gọi API thực tế qua `WebApplicationFactory<Program>`, kiểm tra HTTP status, JSON response và dữ liệu thực tế lưu trong DB | `InMemoryDatabase` riêng biệt (`QtkdTestDb_<Guid>`) — **tuyệt đối không đụng DB `qtkd_dev`** |
+| `tests/QTKD.IntegrationTests` | Integration Test | Gọi API thực tế qua `WebApplicationFactory<Program>`, kiểm tra HTTP status, JSON response và dữ liệu thực tế lưu trong DB | **PostgreSQL kiểm thử riêng (`qtkd_test`)** qua `Migrate()` — **tuyệt đối không đụng DB `qtkd_dev`** *(tự động fallback `InMemory` nếu máy chưa cấu hình PostgreSQL)* |
 
-### Lưu ý về việc dùng `InMemoryDatabase` trong Integration Test
-- **Lý do lựa chọn:** Nhanh, cô lập hoàn toàn, không phụ thuộc cài đặt PostgreSQL hay User Secrets khi chạy `dotnet test` trên máy sạch / môi trường chấm bài.
-- **Giới hạn của `InMemoryDatabase`:** Đây không phải CSDL quan hệ thực sự nên không tự động kiểm tra được ràng buộc `Unique Index` (`ContractNo`), `Foreign Key` (`Restrict`/`Cascade`), kiểu `DateOnly` vật lý, lưu Enum dạng chuỗi (`HasConversion<string>()`), hoặc file Migration của PostgreSQL.
-- **Cách bù đắp:** Các ràng buộc PostgreSQL, migration và luồng chạy thực tế đã được kiểm chứng trực tiếp trên `qtkd_dev` ở Tuần 06 và chạy lại ở bước Demo cuối với PostgreSQL thật.
-- **Lưu ý về `IClassFixture`:** Các test trong `ContractWorkflowIntegrationTests` dùng chung một instance `InMemoryDatabase` và chạy tuần tự trong cùng test class; mỗi test case dùng `ContractNo` riêng biệt để không xung đột dữ liệu.
+### Cấu hình Database kiểm thử riêng (`qtkd_test`) trong Integration Test
+- **Cơ chế hoạt động:** `QtkdWebApplicationFactory` tự động đọc `QTKD_TEST_CONNECTION` (hoặc `ConnectionStrings:Default` từ `User Secrets` rồi đổi `Database=qtkd_test`), chạy `EnsureDeleted()` + `Migrate()` trước mỗi lần chạy test class.
+- **Lợi ích:** Kiểm chứng được đầy đủ **EF Core Migrations**, **SeedData**, **Unique Index** (`ContractNo`), **Foreign Key**, kiểu **`DateOnly`** và lưu **Enum dạng chuỗi** trực tiếp trên PostgreSQL thật mà vẫn tách biệt hoàn toàn khỏi database phát triển `qtkd_dev`.
+- **Fallback an toàn:** Nếu chạy `dotnet test` trên máy sạch chưa cấu hình PostgreSQL/User Secrets, factory tự động dùng `InMemoryDatabase` để bộ test vẫn chạy độc lập được.
+- **Lưu ý về `IClassFixture`:** Các test trong `ContractWorkflowIntegrationTests` dùng chung một instance `qtkd_test` và chạy tuần tự trong cùng test class; mỗi test case dùng `ContractNo` riêng biệt để không xung đột dữ liệu.
 
 ---
 
@@ -34,7 +34,7 @@ Tất cả 8 test case yêu cầu đều đã được **tự động hóa 100%*
 
 > Ngoài 8 test case trên, bộ test còn bổ sung thêm:
 > - **28 Unit Tests** kiểm tra toàn diện các nhánh đúng/sai của `CTR-01`, `CTR-02`, `CTR-03`, `US03` trong `QTKD.UnitTests`.
-> - **1 Integration Test** cho nghiệp vụ bảng giá (`Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate`).
+> - **2 Integration Tests** cho nghiệp vụ bảng giá (`Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate`) và kiểm tra trùng `ContractNo` trên dữ liệu SeedData (`CreateContract_DuplicateContractNo_Returns409AndPreservesOriginal`).
 
 ---
 
@@ -64,8 +64,8 @@ Tất cả 8 test case yêu cầu đều đã được **tự động hóa 100%*
 - **Lệnh thực thi:** `dotnet test`
 - **Kết quả:**
   - `QTKD.UnitTests`: **28 Passed, 0 Failed**
-  - `QTKD.IntegrationTests`: **9 Passed, 0 Failed**
-  - **Tổng cộng: 37/37 Passed**
+  - `QTKD.IntegrationTests`: **10 Passed, 0 Failed**
+  - **Tổng cộng: 38/38 Passed**
 - **File kết quả TRX lưu tại:**
   - [`docs/unit-tests.trx`](unit-tests.trx)
   - [`docs/integration-tests.trx`](integration-tests.trx)

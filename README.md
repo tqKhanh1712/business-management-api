@@ -25,7 +25,7 @@ Repository được bố trí theo tiêu chuẩn xuyên suốt cả 3 tuần (Tu
 │       └── appsettings.json      # File cấu hình chuỗi kết nối mẫu (không lộ mật khẩu)
 ├── tests/                        # Kiểm thử tự động xUnit (Tuần 07)
 │   ├── QTKD.UnitTests/           # Unit Tests cho CTR-01, CTR-02, CTR-03, US03
-│   └── QTKD.IntegrationTests/    # Integration Tests (TC01–TC08) với InMemory DB riêng biệt
+│   └── QTKD.IntegrationTests/    # Integration Tests (TC01–TC08) với DB PostgreSQL riêng (qtkd_test)
 ├── docs/                         # Tài liệu thiết kế & sơ đồ kiến trúc
 │   ├── architecture.md           # Mô tả kiến trúc phân tầng & ERD (Mermaid)
 │   └── architecture.svg          # Sơ đồ kiến trúc dạng đồ họa SVG
@@ -184,14 +184,14 @@ Tại thư mục gốc solution, chạy lệnh:
 ```powershell
 dotnet test
 ```
-Bộ test sử dụng database kiểm thử riêng (`InMemoryDatabase`) nên chạy độc lập hoàn toàn và không làm thay đổi dữ liệu trong `qtkd_dev`.
+Bộ test sử dụng database kiểm thử PostgreSQL riêng (`qtkd_test`, tự tạo và chạy Migration qua `User Secrets`; tự động fallback `InMemoryDatabase` nếu máy chưa cấu hình PostgreSQL) nên không làm thay đổi dữ liệu trong `qtkd_dev`.
 
 **Demo cuối (Clone ➔ Cấu hình ➔ Migration ➔ Chạy API ➔ Chạy Test):**
 1. `git clone https://github.com/tqKhanh1712/business-management-api.git`
 2. Tạo DB `qtkd_dev` trên PostgreSQL và cấu hình `ConnectionStrings:Default` qua `dotnet user-secrets`
 3. `dotnet ef database update --project src/QTKD.Api`
 4. `dotnet run --project src/QTKD.Api`
-5. `dotnet test` (37/37 tests Pass)
+5. `dotnet test` (38/38 tests Pass)
 3. **Luồng Demo Tuần 06 (Customer ➔ Contract Draft ➔ Submit lỗi CTR-02 ➔ Bổ sung ➔ Submit thành công):**
    - `POST /api/customers` ➔ Tạo khách hàng Active
    - `POST /api/contracts` ➔ Tạo hợp đồng `Draft` (thiếu ngày/nội dung)

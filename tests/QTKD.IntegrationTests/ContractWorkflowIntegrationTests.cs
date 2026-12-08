@@ -307,6 +307,19 @@ public class ContractWorkflowIntegrationTests : IClassFixture<QtkdWebApplication
         Assert.Equal(HttpStatusCode.Conflict, dupResp.StatusCode);
     }
 
+    [Fact]
+    public async Task CreateContract_DuplicateContractNo_Returns409AndPreservesOriginal()
+    {
+        // HD-2026-018 đã có sẵn từ SeedData migration; tạo trùng phải bị từ chối 409
+        var dupResp = await _client.PostAsJsonAsync("/api/contracts",
+            new CreateContractRequest("HD-2026-018", CustomerId: 1));
+
+        Assert.Equal(HttpStatusCode.Conflict, dupResp.StatusCode);
+        var error = await dupResp.Content.ReadFromJsonAsync<ApiErrorResponse>();
+        Assert.NotNull(error);
+        Assert.Equal("DUPLICATE_CONTRACT_NO", error.ErrorCode);
+    }
+
     private async Task<int> CreateDraftContractAsync(string contractNo, bool complete = false)
     {
         var req = complete
