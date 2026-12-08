@@ -53,6 +53,16 @@ public class ContractBusinessRulesTests
     }
 
     [Fact]
+    public void CTR02_ValidateForSubmission_WhenCustomerIsNull_ReturnsError()
+    {
+        var contract = CreateValidDraftContract();
+
+        var errors = ContractBusinessRules.ValidateForSubmission(contract, null);
+
+        Assert.Contains(errors, e => e.Contains("does not exist", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public void CTR02_ValidateForSubmission_WhenCustomerInactive_ReturnsError()
     {
         var customer = new Customer { Id = 1, Name = "Công ty Ngưng HĐ", Status = CustomerStatus.Inactive };

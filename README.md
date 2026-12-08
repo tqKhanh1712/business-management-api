@@ -191,7 +191,7 @@ Bộ test sử dụng database kiểm thử riêng (`InMemoryDatabase`) nên ch�
 2. Tạo DB `qtkd_dev` trên PostgreSQL và cấu hình `ConnectionStrings:Default` qua `dotnet user-secrets`
 3. `dotnet ef database update --project src/QTKD.Api`
 4. `dotnet run --project src/QTKD.Api`
-5. `dotnet test` (36/36 tests Pass)
+5. `dotnet test` (37/37 tests Pass)
 3. **Luồng Demo Tuần 06 (Customer ➔ Contract Draft ➔ Submit lỗi CTR-02 ➔ Bổ sung ➔ Submit thành công):**
    - `POST /api/customers` ➔ Tạo khách hàng Active
    - `POST /api/contracts` ➔ Tạo hợp đồng `Draft` (thiếu ngày/nội dung)

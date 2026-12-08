@@ -129,13 +129,16 @@ public class ContractWorkflowIntegrationTests : IClassFixture<QtkdWebApplication
         Assert.NotNull(error);
         Assert.Equal("CTR-01", error.ErrorCode);
 
-        // Kiểm tra dữ liệu trong DB hoàn toàn giữ nguyên
+        // Kiểm tra dữ liệu trong DB hoàn toàn giữ nguyên giá trị ban đầu
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<QtkdDbContext>();
         var saved = await db.Contracts.AsNoTracking().FirstAsync(c => c.Id == contractId);
         Assert.Equal("HD-2026-TC04", saved.ContractNo);
         Assert.Equal(ContractStatus.PendingApproval, saved.Status);
-        Assert.NotEqual("Sửa trái phép khi đang chờ duyệt", saved.ContentSummary);
+        Assert.Equal("Nội dung cho HD-2026-TC04", saved.ContentSummary);
+        Assert.Equal("HD-2026-TC04.pdf", saved.RequiredDocumentRef);
+        Assert.Equal(new DateOnly(2026, 10, 1), saved.StartDate);
+        Assert.Equal(new DateOnly(2027, 9, 30), saved.EndDate);
     }
 
     // ─────────────────────────────────────────────────────────────────
@@ -154,7 +157,9 @@ public class ContractWorkflowIntegrationTests : IClassFixture<QtkdWebApplication
         Assert.NotNull(error);
         Assert.Equal("CTR-02", error.ErrorCode);
         Assert.NotNull(error.Details);
-        Assert.True(error.Details.Count >= 3);
+        Assert.Contains(error.Details, d => d.Contains("StartDate and EndDate", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(error.Details, d => d.Contains("ContentSummary", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(error.Details, d => d.Contains("RequiredDocumentRef", StringComparison.OrdinalIgnoreCase));
 
         // Kiểm tra DB vẫn là Draft
         using var scope = _factory.Services.CreateScope();
@@ -190,6 +195,13 @@ public class ContractWorkflowIntegrationTests : IClassFixture<QtkdWebApplication
         Assert.Equal(ContractStatus.PendingApproval, saved.Status);
         Assert.Equal(body.ApprovalReferenceId, saved.ApprovalReferenceId);
         Assert.NotNull(saved.SubmittedAt);
+
+        var getResponse = await _client.GetAsync($"/api/contracts/{contractId}");
+        Assert.Equal(HttpStatusCode.OK, getResponse.StatusCode);
+        var fetched = await getResponse.Content.ReadFromJsonAsync<ContractDto>();
+        Assert.NotNull(fetched);
+        Assert.Equal("PendingApproval", fetched.Status);
+        Assert.Equal(body.ApprovalReferenceId, fetched.ApprovalReferenceId);
     }
 
     // ─────────────────────────────────────────────────────────────────
@@ -256,6 +268,12 @@ public class ContractWorkflowIntegrationTests : IClassFixture<QtkdWebApplication
         Assert.Equal(ContractStatus.PendingApproval, after.Status);
         Assert.Equal(originalRef, after.ApprovalReferenceId);
         Assert.Equal(originalSubmittedAt, after.SubmittedAt);
+
+        // Kiểm tra lại qua GET API
+        var getDto = await _client.GetFromJsonAsync<ContractDto>($"/api/contracts/{contractId}");
+        Assert.NotNull(getDto);
+        Assert.Equal("PendingApproval", getDto.Status);
+        Assert.Equal(originalRef, getDto.ApprovalReferenceId);
     }
 
     // ─────────────────────────────────────────────────────────────────

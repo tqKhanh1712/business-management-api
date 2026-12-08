@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
 using QTKD.Api.Data;
 
 /// <summary>
@@ -22,17 +23,25 @@ public class QtkdWebApplicationFactory : WebApplicationFactory<Program>
 
         builder.ConfigureServices(services =>
         {
-            // Gỡ bỏ cấu hình Npgsql mặc định để thay bằng InMemoryDatabase riêng cho từng test class
+            // Gỡ bỏ cấu hình Npgsql mặc định để thay bằng InMemoryDatabase riêng
             services.RemoveAll<DbContextOptions<QtkdDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<QtkdDbContext>>();
             services.RemoveAll<QtkdDbContext>();
 
             services.AddDbContext<QtkdDbContext>(options =>
                 options.UseInMemoryDatabase(_dbName));
-
-            using var scope = services.BuildServiceProvider().CreateScope();
-            var db = scope.ServiceProvider.GetRequiredService<QtkdDbContext>();
-            db.Database.EnsureCreated();
         });
+    }
+
+    protected override IHost CreateHost(IHostBuilder builder)
+    {
+        var host = base.CreateHost(builder);
+
+        // Khởi tạo schema & seed data trên chính ServiceProvider của host (tránh ASP0000 BuildServiceProvider)
+        using var scope = host.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<QtkdDbContext>();
+        db.Database.EnsureCreated();
+
+        return host;
     }
 }
