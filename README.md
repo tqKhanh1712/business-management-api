@@ -3,7 +3,7 @@
 Dự án thực hành môn **Phát triển Ứng dụng Hệ thống Thông tin Hiện đại**.
 * **Công nghệ:** C# · ASP.NET Core Web API (.NET 10) · Entity Framework Core 10 · PostgreSQL · Swashbuckle (Swagger UI) · xUnit (Tuần 07).
 * **MSSV:** 23127389
-* **Giai đoạn hiện tại:** **Tuần 06 — Lập trình chức năng & Quy tắc nghiệp vụ (CTR-01, CTR-02, CTR-03, US03)**
+* **Giai đoạn hiện tại:** **Tuần 07 — Kiểm thử tự động (xUnit Unit Tests & Integration Tests) & Hoàn thiện**
 
 ---
 
@@ -23,7 +23,9 @@ Repository được bố trí theo tiêu chuẩn xuyên suốt cả 3 tuần (Tu
 │       ├── Migrations/           # EF Core Migrations (InitialCreate, Week06ContractSubmissionFields)
 │       ├── Program.cs            # Cấu hình DI, Swagger UI, JSON Serializer
 │       └── appsettings.json      # File cấu hình chuỗi kết nối mẫu (không lộ mật khẩu)
-├── tests/                        # Kiểm thử tự động xUnit (dành cho Tuần 07)
+├── tests/                        # Kiểm thử tự động xUnit (Tuần 07)
+│   ├── QTKD.UnitTests/           # Unit Tests cho CTR-01, CTR-02, CTR-03, US03
+│   └── QTKD.IntegrationTests/    # Integration Tests (TC01–TC08) với InMemory DB riêng biệt
 ├── docs/                         # Tài liệu thiết kế & sơ đồ kiến trúc
 │   ├── architecture.md           # Mô tả kiến trúc phân tầng & ERD (Mermaid)
 │   └── architecture.svg          # Sơ đồ kiến trúc dạng đồ họa SVG
@@ -171,10 +173,25 @@ JOIN "PriceItems" pi ON pl."Id" = pi."PriceListId";
 
 ---
 
-## 6. Tài liệu & Minh chứng
-1. **Tài liệu API Tuần 06 & Bảng đối chiếu US03 / CTR-01..03:** Xem tại [`docs/api-week06.md`](docs/api-week06.md).
-2. **Đối chiếu thiết kế Phase 1:** Xem tại [`docs/phase1-mapping.md`](docs/phase1-mapping.md).
-3. **Sơ đồ kiến trúc:** Xem tại [`docs/architecture.md`](docs/architecture.md) hoặc [`docs/architecture.svg`](docs/architecture.svg).
+## 6. Tài liệu, Kiểm thử & Minh chứng
+1. **Báo cáo kiểm thử Tuần 07 (TC01–TC08, lỗi đã sửa, TRX):** Xem tại [`docs/week07-testing.md`](docs/week07-testing.md).
+2. **Tài liệu API Tuần 06 & Bảng đối chiếu US03 / CTR-01..03:** Xem tại [`docs/api-week06.md`](docs/api-week06.md).
+3. **Đối chiếu thiết kế Phase 1:** Xem tại [`docs/phase1-mapping.md`](docs/phase1-mapping.md).
+4. **Sơ đồ kiến trúc:** Xem tại [`docs/architecture.md`](docs/architecture.md) hoặc [`docs/architecture.svg`](docs/architecture.svg).
+
+### Chạy bộ kiểm thử tự động (Tuần 07)
+Tại thư mục gốc solution, chạy lệnh:
+```powershell
+dotnet test
+```
+Bộ test sử dụng database kiểm thử riêng (`InMemoryDatabase`) nên chạy độc lập hoàn toàn và không làm thay đổi dữ liệu trong `qtkd_dev`.
+
+**Demo cuối (Clone ➔ Cấu hình ➔ Migration ➔ Chạy API ➔ Chạy Test):**
+1. `git clone https://github.com/tqKhanh1712/business-management-api.git`
+2. Tạo DB `qtkd_dev` trên PostgreSQL và cấu hình `ConnectionStrings:Default` qua `dotnet user-secrets`
+3. `dotnet ef database update --project src/QTKD.Api`
+4. `dotnet run --project src/QTKD.Api`
+5. `dotnet test` (36/36 tests Pass)
 3. **Luồng Demo Tuần 06 (Customer ➔ Contract Draft ➔ Submit lỗi CTR-02 ➔ Bổ sung ➔ Submit thành công):**
    - `POST /api/customers` ➔ Tạo khách hàng Active
    - `POST /api/contracts` ➔ Tạo hợp đồng `Draft` (thiếu ngày/nội dung)

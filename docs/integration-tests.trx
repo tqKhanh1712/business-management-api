@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6bd234fa-d713-4e89-b6b1-22f3c7f4772e" name="Acer@LAPTOP-SAN8VAIE 2026-12-08 14:25:45" runUser="LAPTOP-SAN8VAIE\Acer" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-08T14:25:45.4755213+07:00" queuing="2026-12-08T14:25:45.4755214+07:00" start="2026-12-08T14:25:43.8505185+07:00" finish="2026-12-08T14:25:45.4797918+07:00" />
+  <TestSettings name="default" id="beba79d9-b2b9-4e4c-b2ee-b9843c9ffbc9">
+    <Deployment runDeploymentRoot="Acer_LAPTOP-SAN8VAIE_2026-12-08_14_25_45" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7bec4a46-2833-428b-a817-abe2e5a2b297" testId="d172978f-6547-56fa-845a-cad1d88f728c" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC08_SubmitContract_RepeatedSubmission_Returns409AndDoesNotDuplicate" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.0063002" startTime="2026-12-08T14:25:45.2851629+07:00" endTime="2026-12-08T14:25:45.2917467+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7bec4a46-2833-428b-a817-abe2e5a2b297" />
+    <UnitTestResult executionId="9f7e58e9-fb7d-47d3-ac2a-cd2c291c8862" testId="54a6dc16-9430-95fa-d06e-05f8c03f29b8" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC02_CreateCustomer_MissingName_Returns400AndDoesNotSave" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.0210789" startTime="2026-12-08T14:25:45.2918365+07:00" endTime="2026-12-08T14:25:45.3131004+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f7e58e9-fb7d-47d3-ac2a-cd2c291c8862" />
+    <UnitTestResult executionId="46c30532-1568-4dbe-a5b1-51ab246cd34d" testId="c6a81248-be27-0ea2-d4de-c54e76c32329" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.0377498" startTime="2026-12-08T14:25:45.3132067+07:00" endTime="2026-12-08T14:25:45.3511935+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46c30532-1568-4dbe-a5b1-51ab246cd34d" />
+    <UnitTestResult executionId="f6b72558-1606-4fad-a56d-d22189552166" testId="0b2e9a5d-342a-796d-b751-e29c1b61f61c" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC05_SubmitContract_MissingCtr02Requirements_Returns400AndStaysDraft" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.0054881" startTime="2026-12-08T14:25:45.2796389+07:00" endTime="2026-12-08T14:25:45.2797111+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f6b72558-1606-4fad-a56d-d22189552166" />
+    <UnitTestResult executionId="c1ef2edd-fb2e-43c9-ab42-42c1ee084c73" testId="ce3c3190-eae9-10b6-a6a2-ad1d21e7577f" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC03_UpdateContract_WhenDraftAndValid_Returns200AndUpdatesDb" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.0085069" startTime="2026-12-08T14:25:45.3676805+07:00" endTime="2026-12-08T14:25:45.3764638+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1ef2edd-fb2e-43c9-ab42-42c1ee084c73" />
+    <UnitTestResult executionId="98e8e63f-dc4a-42b1-adea-6db7f6c6aba7" testId="114c01ba-8c1f-a49e-aefe-58c6005729ac" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC07_UpdateContract_DirectDraftToApproved_Returns400AndStaysDraft" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.0050624" startTime="2026-12-08T14:25:45.3623604+07:00" endTime="2026-12-08T14:25:45.3675808+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="98e8e63f-dc4a-42b1-adea-6db7f6c6aba7" />
+    <UnitTestResult executionId="b1bd129d-289e-4a6a-843b-77406495cc13" testId="0370df0a-9ce6-bf71-f8b9-5936e717b523" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC01_CreateCustomer_ValidData_Returns201AndPersistsInDb" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.0107956" startTime="2026-12-08T14:25:45.3513108+07:00" endTime="2026-12-08T14:25:45.3622530+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1bd129d-289e-4a6a-843b-77406495cc13" />
+    <UnitTestResult executionId="9aaa4c40-88b8-4a37-8bce-929a928d296d" testId="d540e1de-02f0-f0c4-d875-6bcf90fd45cc" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC06_SubmitContract_ValidContract_Returns200AndTransitionsToPendingApproval" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.0063994" startTime="2026-12-08T14:25:45.2802100+07:00" endTime="2026-12-08T14:25:45.2850709+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9aaa4c40-88b8-4a37-8bce-929a928d296d" />
+    <UnitTestResult executionId="ce629dd4-e940-4f5f-9456-6323c83d5f74" testId="ef796aee-08e2-6a55-2934-efc0bd034e8f" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC04_UpdateContract_WhenPendingApproval_Returns409AndKeepsDataUnchanged" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.9273293" startTime="2026-12-08T14:25:44.3367519+07:00" endTime="2026-12-08T14:25:45.2710931+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce629dd4-e940-4f5f-9456-6323c83d5f74" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC03_UpdateContract_WhenDraftAndValid_Returns200AndUpdatesDb" storage="d:\nam4_ki1\23127389\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="ce3c3190-eae9-10b6-a6a2-ad1d21e7577f">
+      <Execution id="c1ef2edd-fb2e-43c9-ab42-42c1ee084c73" />
+      <TestMethod codeBase="D:\nam4_ki1\23127389\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC03_UpdateContract_WhenDraftAndValid_Returns200AndUpdatesDb" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC05_SubmitContract_MissingCtr02Requirements_Returns400AndStaysDraft" storage="d:\nam4_ki1\23127389\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="0b2e9a5d-342a-796d-b751-e29c1b61f61c">
+      <Execution id="f6b72558-1606-4fad-a56d-d22189552166" />
+      <TestMethod codeBase="D:\nam4_ki1\23127389\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC05_SubmitContract_MissingCtr02Requirements_Returns400AndStaysDraft" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate" storage="d:\nam4_ki1\23127389\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="c6a81248-be27-0ea2-d4de-c54e76c32329">
+      <Execution id="46c30532-1568-4dbe-a5b1-51ab246cd34d" />
+      <TestMethod codeBase="D:\nam4_ki1\23127389\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC01_CreateCustomer_ValidData_Returns201AndPersistsInDb" storage="d:\nam4_ki1\23127389\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="0370df0a-9ce6-bf71-f8b9-5936e717b523">
+      <Execution id="b1bd129d-289e-4a6a-843b-77406495cc13" />
+      <TestMethod codeBase="D:\nam4_ki1\23127389\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC01_CreateCustomer_ValidData_Returns201AndPersistsInDb" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC07_UpdateContract_DirectDraftToApproved_Returns400AndStaysDraft" storage="d:\nam4_ki1\23127389\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="114c01ba-8c1f-a49e-aefe-58c6005729ac">
+      <Execution id="98e8e63f-dc4a-42b1-adea-6db7f6c6aba7" />
+      <TestMethod codeBase="D:\nam4_ki1\23127389\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC07_UpdateContract_DirectDraftToApproved_Returns400AndStaysDraft" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC02_CreateCustomer_MissingName_Returns400AndDoesNotSave" storage="d:\nam4_ki1\23127389\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="54a6dc16-9430-95fa-d06e-05f8c03f29b8">
+      <Execution id="9f7e58e9-fb7d-47d3-ac2a-cd2c291c8862" />
+      <TestMethod codeBase="D:\nam4_ki1\23127389\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC02_CreateCustomer_MissingName_Returns400AndDoesNotSave" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC06_SubmitContract_ValidContract_Returns200AndTransitionsToPendingApproval" storage="d:\nam4_ki1\23127389\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="d540e1de-02f0-f0c4-d875-6bcf90fd45cc">
+      <Execution id="9aaa4c40-88b8-4a37-8bce-929a928d296d" />
+      <TestMethod codeBase="D:\nam4_ki1\23127389\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC06_SubmitContract_ValidContract_Returns200AndTransitionsToPendingApproval" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC08_SubmitContract_RepeatedSubmission_Returns409AndDoesNotDuplicate" storage="d:\nam4_ki1\23127389\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="d172978f-6547-56fa-845a-cad1d88f728c">
+      <Execution id="7bec4a46-2833-428b-a817-abe2e5a2b297" />
+      <TestMethod codeBase="D:\nam4_ki1\23127389\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC08_SubmitContract_RepeatedSubmission_Returns409AndDoesNotDuplicate" />
+    </UnitTest>
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC04_UpdateContract_WhenPendingApproval_Returns409AndKeepsDataUnchanged" storage="d:\nam4_ki1\23127389\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="ef796aee-08e2-6a55-2934-efc0bd034e8f">
+      <Execution id="ce629dd4-e940-4f5f-9456-6323c83d5f74" />
+      <TestMethod codeBase="D:\nam4_ki1\23127389\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC04_UpdateContract_WhenPendingApproval_Returns409AndKeepsDataUnchanged" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d172978f-6547-56fa-845a-cad1d88f728c" executionId="7bec4a46-2833-428b-a817-abe2e5a2b297" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="54a6dc16-9430-95fa-d06e-05f8c03f29b8" executionId="9f7e58e9-fb7d-47d3-ac2a-cd2c291c8862" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c6a81248-be27-0ea2-d4de-c54e76c32329" executionId="46c30532-1568-4dbe-a5b1-51ab246cd34d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0b2e9a5d-342a-796d-b751-e29c1b61f61c" executionId="f6b72558-1606-4fad-a56d-d22189552166" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce3c3190-eae9-10b6-a6a2-ad1d21e7577f" executionId="c1ef2edd-fb2e-43c9-ab42-42c1ee084c73" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="114c01ba-8c1f-a49e-aefe-58c6005729ac" executionId="98e8e63f-dc4a-42b1-adea-6db7f6c6aba7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0370df0a-9ce6-bf71-f8b9-5936e717b523" executionId="b1bd129d-289e-4a6a-843b-77406495cc13" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d540e1de-02f0-f0c4-d875-6bcf90fd45cc" executionId="9aaa4c40-88b8-4a37-8bce-929a928d296d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ef796aee-08e2-6a55-2934-efc0bd034e8f" executionId="ce629dd4-e940-4f5f-9456-6323c83d5f74" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.07]   Discovering: QTKD.IntegrationTests&#xD;
+[xUnit.net 00:00:00.10]   Discovered:  QTKD.IntegrationTests&#xD;
+[xUnit.net 00:00:00.11]   Starting:    QTKD.IntegrationTests&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 6 entities to in-memory store.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Testing&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\nam4_ki1\23127389\source\src\QTKD.Api&#xD;
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]&#xD;
+      Failed to determine the https port for redirect.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.EntityFrameworkCore.Update[30100]&#xD;
+      Saved 1 entities to in-memory store.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:01.18]   Finished:    QTKD.IntegrationTests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
