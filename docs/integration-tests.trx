@@ -17,45 +17,45 @@
     <UnitTestResult executionId="e20f29ba-2bd9-4204-88ee-852027750ac9" testId="c6a81248-be27-0ea2-d4de-c54e76c32329" testName="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate" computerName="LAPTOP-SAN8VAIE" duration="00:00:00.0718061" startTime="2026-12-08T17:49:31.6549596+07:00" endTime="2026-12-08T17:49:31.7270661+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e20f29ba-2bd9-4204-88ee-852027750ac9" />
   </Results>
   <TestDefinitions>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC03_UpdateContract_WhenDraftAndValid_Returns200AndUpdatesDb" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="ce3c3190-eae9-10b6-a6a2-ad1d21e7577f">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC03_UpdateContract_WhenDraftAndValid_Returns200AndUpdatesDb" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="ce3c3190-eae9-10b6-a6a2-ad1d21e7577f">
       <Execution id="f903b3f3-c72f-4067-b960-3f0771d6dd6e" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC03_UpdateContract_WhenDraftAndValid_Returns200AndUpdatesDb" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC03_UpdateContract_WhenDraftAndValid_Returns200AndUpdatesDb" />
     </UnitTest>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC05_SubmitContract_MissingCtr02Requirements_Returns400AndStaysDraft" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="0b2e9a5d-342a-796d-b751-e29c1b61f61c">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC05_SubmitContract_MissingCtr02Requirements_Returns400AndStaysDraft" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="0b2e9a5d-342a-796d-b751-e29c1b61f61c">
       <Execution id="b0ebf9e1-e04d-4554-a73e-344a445932d2" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC05_SubmitContract_MissingCtr02Requirements_Returns400AndStaysDraft" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC05_SubmitContract_MissingCtr02Requirements_Returns400AndStaysDraft" />
     </UnitTest>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="c6a81248-be27-0ea2-d4de-c54e76c32329">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="c6a81248-be27-0ea2-d4de-c54e76c32329">
       <Execution id="e20f29ba-2bd9-4204-88ee-852027750ac9" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="Pricing_CreatePriceListAndAddItem_EnforcesValidationAndCaseInsensitiveDuplicate" />
     </UnitTest>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.CreateContract_DuplicateContractNo_Returns409AndPreservesOriginal" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="fa4eb954-0f86-3a1f-9b00-b985a947fefa">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.CreateContract_DuplicateContractNo_Returns409AndPreservesOriginal" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="fa4eb954-0f86-3a1f-9b00-b985a947fefa">
       <Execution id="0c1ebd69-8657-4bcd-a7fd-622ad1746aee" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="CreateContract_DuplicateContractNo_Returns409AndPreservesOriginal" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="CreateContract_DuplicateContractNo_Returns409AndPreservesOriginal" />
     </UnitTest>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC01_CreateCustomer_ValidData_Returns201AndPersistsInDb" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="0370df0a-9ce6-bf71-f8b9-5936e717b523">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC01_CreateCustomer_ValidData_Returns201AndPersistsInDb" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="0370df0a-9ce6-bf71-f8b9-5936e717b523">
       <Execution id="8f22da26-099f-4429-bacd-b740667a7c5d" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC01_CreateCustomer_ValidData_Returns201AndPersistsInDb" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC01_CreateCustomer_ValidData_Returns201AndPersistsInDb" />
     </UnitTest>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC07_UpdateContract_DirectDraftToApproved_Returns400AndStaysDraft" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="114c01ba-8c1f-a49e-aefe-58c6005729ac">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC07_UpdateContract_DirectDraftToApproved_Returns400AndStaysDraft" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="114c01ba-8c1f-a49e-aefe-58c6005729ac">
       <Execution id="671ca0a9-90fa-416e-a1c8-9eed9c5c25c7" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC07_UpdateContract_DirectDraftToApproved_Returns400AndStaysDraft" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC07_UpdateContract_DirectDraftToApproved_Returns400AndStaysDraft" />
     </UnitTest>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC02_CreateCustomer_MissingName_Returns400AndDoesNotSave" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="54a6dc16-9430-95fa-d06e-05f8c03f29b8">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC02_CreateCustomer_MissingName_Returns400AndDoesNotSave" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="54a6dc16-9430-95fa-d06e-05f8c03f29b8">
       <Execution id="6d581817-261e-49db-b007-575f2a288bb8" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC02_CreateCustomer_MissingName_Returns400AndDoesNotSave" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC02_CreateCustomer_MissingName_Returns400AndDoesNotSave" />
     </UnitTest>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC06_SubmitContract_ValidContract_Returns200AndTransitionsToPendingApproval" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="d540e1de-02f0-f0c4-d875-6bcf90fd45cc">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC06_SubmitContract_ValidContract_Returns200AndTransitionsToPendingApproval" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="d540e1de-02f0-f0c4-d875-6bcf90fd45cc">
       <Execution id="2158d2a4-1e5c-45fb-b1c1-446da33bb880" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC06_SubmitContract_ValidContract_Returns200AndTransitionsToPendingApproval" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC06_SubmitContract_ValidContract_Returns200AndTransitionsToPendingApproval" />
     </UnitTest>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC08_SubmitContract_RepeatedSubmission_Returns409AndDoesNotDuplicate" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="d172978f-6547-56fa-845a-cad1d88f728c">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC08_SubmitContract_RepeatedSubmission_Returns409AndDoesNotDuplicate" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="d172978f-6547-56fa-845a-cad1d88f728c">
       <Execution id="460ce94d-8ea6-46cf-834c-dcbf95b4f3ea" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC08_SubmitContract_RepeatedSubmission_Returns409AndDoesNotDuplicate" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC08_SubmitContract_RepeatedSubmission_Returns409AndDoesNotDuplicate" />
     </UnitTest>
-    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC04_UpdateContract_WhenPendingApproval_Returns409AndKeepsDataUnchanged" storage="d:\nam4_ki1\23127389_chinh\source\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="ef796aee-08e2-6a55-2934-efc0bd034e8f">
+    <UnitTest name="QTKD.IntegrationTests.ContractWorkflowIntegrationTests.TC04_UpdateContract_WhenPendingApproval_Returns409AndKeepsDataUnchanged" storage="<repo-root>\tests\qtkd.integrationtests\bin\debug\net10.0\qtkd.integrationtests.dll" id="ef796aee-08e2-6a55-2934-efc0bd034e8f">
       <Execution id="2cdf9464-9bbe-4dc2-8f20-f9f4d2015137" />
-      <TestMethod codeBase="D:\nam4_ki1\23127389_chinh\source\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC04_UpdateContract_WhenPendingApproval_Returns409AndKeepsDataUnchanged" />
+      <TestMethod codeBase="<repo-root>\tests\QTKD.IntegrationTests\bin\Debug\net10.0\QTKD.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="QTKD.IntegrationTests.ContractWorkflowIntegrationTests" name="TC04_UpdateContract_WhenPendingApproval_Returns409AndKeepsDataUnchanged" />
     </UnitTest>
   </TestDefinitions>
   <TestEntries>
@@ -86,7 +86,7 @@ info: Microsoft.Hosting.Lifetime[0]&#xD;
 info: Microsoft.Hosting.Lifetime[0]&#xD;
       Hosting environment: Testing&#xD;
 info: Microsoft.Hosting.Lifetime[0]&#xD;
-      Content root path: D:\nam4_ki1\23127389_chinh\source\src\QTKD.Api&#xD;
+      Content root path: <repo-root>\src\QTKD.Api&#xD;
 [QTKD.IntegrationTests] Using PostgreSQL database: qtkd_test&#xD;
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]&#xD;
       Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']&#xD;
